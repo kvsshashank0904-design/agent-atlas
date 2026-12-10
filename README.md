@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-[![ATLAS demo: a broken agent version fails its contract](docs/demo.png)](https://kvsshashank0904-design.github.io/videos/atlas-demo.webm)
+[![ATLAS demo: a broken agent version fails its contract](https://raw.githubusercontent.com/kvsshashank0904-design/agent-atlas/main/docs/demo.png)](https://kvsshashank0904-design.github.io/videos/atlas-demo.webm)
 
 ▶ **[Watch the 48-second demo](https://kvsshashank0904-design.github.io/videos/atlas-demo.webm)**
 
@@ -101,7 +101,7 @@ ATLAS diff  support-bot@v1 -> support-bot@v2
 2. **Contract.** Write rules in YAML. Each rule is a small pure Python function: `(trace, rule) -> pass/fail + the step numbers that prove it`.
 3. **Test / diff.** Run in a terminal or in CI. A broken rule exits with code `1`.
 
-The whole engine is under 1,000 lines (docstrings included), split into one file per idea: [`trace.py`](src/atlas/trace.py), [`contract.py`](src/atlas/contract.py), [`diff.py`](src/atlas/diff.py), [`cli.py`](src/atlas/cli.py).
+The whole engine is under 1,000 lines (docstrings included), split into one file per idea: [`trace.py`](https://github.com/kvsshashank0904-design/agent-atlas/blob/main/src/atlas/trace.py), [`contract.py`](https://github.com/kvsshashank0904-design/agent-atlas/blob/main/src/atlas/contract.py), [`diff.py`](https://github.com/kvsshashank0904-design/agent-atlas/blob/main/src/atlas/diff.py), [`cli.py`](https://github.com/kvsshashank0904-design/agent-atlas/blob/main/src/atlas/cli.py).
 
 ## Record your own agent
 
@@ -156,7 +156,7 @@ Typos are caught before anything runs: `must_cal` gives `unknown rule type 'must
 - run: uv run atlas diff traces/baseline.json traces/candidate.json --fail-on-change   # optional
 ```
 
-Exit codes: `0` all rules hold · `1` a rule failed (or behaviour changed, with `--fail-on-change`) · `2` invalid input. Add `--json` for machine-readable output. This repo dogfoods itself: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the unit tests and checks that v1 passes and v2 fails.
+Exit codes: `0` all rules hold · `1` a rule failed (or behaviour changed, with `--fail-on-change`) · `2` invalid input. Add `--json` for machine-readable output. This repo dogfoods itself: [`.github/workflows/ci.yml`](https://github.com/kvsshashank0904-design/agent-atlas/blob/main/.github/workflows/ci.yml) runs the unit tests and checks that v1 passes and v2 fails.
 
 ## Why deterministic, with no LLM judge?
 
@@ -175,7 +175,7 @@ Exit codes: `0` all rules hold · `1` a rule failed (or behaviour changed, with 
 - [ ] `atlas init` scaffolding and a pytest plugin (`assert_contract(trace, "safe_delete.yaml")`)
 - [ ] HTML report with a side-by-side timeline diff
 
-Design notes are in [`docs/01-architecture.md`](docs/01-architecture.md).
+Design notes are in [`docs/01-architecture.md`](https://github.com/kvsshashank0904-design/agent-atlas/blob/main/docs/01-architecture.md).
 
 ## Development
 
