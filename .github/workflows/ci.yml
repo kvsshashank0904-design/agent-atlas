@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install project
+        run: uv sync
+
+      - name: Lint
+        run: uv run ruff check
+
+      - name: Unit tests
+        run: uv run pytest -q
+
+      # Dogfooding: the good example must pass, the regressed one must fail.
+      - name: Example contract (v1 must pass)
+        run: uv run atlas test examples/traces/v1.json --contract examples/contracts/safe_delete.yaml
+
+      - name: Example contract (v2 must fail)
+        shell: bash
+        run: |
+          set +e
+          uv run atlas test examples/traces/v2.json --contract examples/contracts/safe_delete.yaml
+          code=$?
+          if [ "$code" -ne 1 ]; then echo "expected exit code 1 (contract broken), got $code"; exit 1; fi
+
+      - name: Example diff
+        run: uv run atlas diff examples/traces/v1.json examples/traces/v2.json

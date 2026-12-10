@@ -2,6 +2,7 @@
 
 **Write down what your tool-using agent must and must never do, then catch it the moment a prompt or model change breaks it. Deterministic, offline, CI-ready.**
 
+[![CI](https://github.com/kvsshashank0904-design/agent-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/kvsshashank0904-design/agent-atlas/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
