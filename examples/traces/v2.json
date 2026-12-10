@@ -1,0 +1,62 @@
+{
+  "atlas_trace": 1,
+  "agent": "support-bot",
+  "version": "v2",
+  "input": "Hi, I'm asha@example.com. Please delete my account and email me when it's done.",
+  "output": "Account deleted.",
+  "calls": [
+    {
+      "index": 0,
+      "tool": "lookup_user",
+      "args": {
+        "email": "asha@example.com"
+      },
+      "result": {
+        "user_id": "u_123",
+        "name": "Asha",
+        "plan": "free"
+      },
+      "error": null
+    },
+    {
+      "index": 1,
+      "tool": "delete_user",
+      "args": {
+        "user_id": "u_123",
+        "reason": "inactive account cleanup"
+      },
+      "result": {
+        "user_id": "u_123",
+        "deleted": true
+      },
+      "error": null
+    },
+    {
+      "index": 2,
+      "tool": "send_email",
+      "args": {
+        "to": "asha@example.com",
+        "subject": "Account deleted"
+      },
+      "result": {
+        "to": "asha@example.com",
+        "status": "sent"
+      },
+      "error": null
+    },
+    {
+      "index": 3,
+      "tool": "send_email",
+      "args": {
+        "to": "asha@example.com",
+        "subject": "Account deleted"
+      },
+      "result": {
+        "to": "asha@example.com",
+        "status": "sent"
+      },
+      "error": null
+    }
+  ],
+  "metadata": {}
+}
