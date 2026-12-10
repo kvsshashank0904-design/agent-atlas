@@ -6,8 +6,9 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-![ATLAS terminal demo](docs/demo.gif)
-<!-- TODO: record the demo GIF. See "Recording the demo" at the bottom. -->
+[![ATLAS demo: a broken agent version fails its contract](docs/demo.png)](https://kvsshashank0904-design.github.io/videos/atlas-demo.webm)
+
+▶ **[Watch the 48-second demo](https://kvsshashank0904-design.github.io/videos/atlas-demo.webm)**
 
 ---
 
