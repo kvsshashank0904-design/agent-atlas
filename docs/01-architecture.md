@@ -1,6 +1,6 @@
 # ATLAS — High-Level Architecture (Task 5)
 
-*Status: design. A lean subset (trace + contracts + diff CLI) shipped as v0.1 on 2026-12-10; see `02-plan.md`. Update this file whenever the design changes.*
+*Status: design. A lean subset (trace + contracts + diff CLI) shipped as v0.1 on 2026-12-10. Update this file whenever the design changes.*
 
 ## Design principles
 1. **Engine first, platform later.** The core is a plain Python library with **no web server, no database and no network**. The CLI, API and UI are thin layers on top of it.
